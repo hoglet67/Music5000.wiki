@@ -65,8 +65,9 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 
 TODO: Add diagrams of standard waveforms
 
-A program to display these wave defitions is shown below:
-    010  FOR A=0 TO 13
+A program to display these wave definitions is shown below:
+
+     10  FOR A=0 TO 13
     020  MODE 4
     030  PRINT '"WAVEFORM ";A
     040  ?&FCFF=A
@@ -249,6 +250,7 @@ The initial frequency value of &16DBE (93630) corresponds to a frequency of:
 Middle C happens to be 261.625565 Hz (which could correspond to 93639). I'm not sure why the numbers don't quite match up.
 
 A program to generate this table is shown below:
+
     10  MODE 0:@%=3
     20  ?&FCFF=&3E
     30  FOR A=0 TO 15
