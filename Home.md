@@ -66,15 +66,15 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 TODO: Add diagrams of standard waveforms
 
 A program to display these wave defitions is shown below:
-     10  FOR A=0 TO 13
-     20  MODE 4
-     30  PRINT '"WAVEFORM ";A
-     40  ?&FCFF=A
-     50  B=128*(A MOD 2)
-     60  MOVE 0,512
-     70  PLOT 21,1270,512
-     80  FOR X=0 TO 127
-     90  Y=?(&FD00+B+X)
+    010  FOR A=0 TO 13
+    020  MODE 4
+    030  PRINT '"WAVEFORM ";A
+    040  ?&FCFF=A
+    050  B=128*(A MOD 2)
+    060  MOVE 0,512
+    070  PLOT 21,1270,512
+    080  FOR X=0 TO 127
+    090  Y=?(&FD00+B+X)
     100  S=-8
     110  IF Y>127 THEN S=-S:Y=Y-128
     120  Y=512+S*EXP(Y/32)
