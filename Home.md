@@ -140,11 +140,11 @@ The registers for a channel are organized as follows:
 
 These three 8-bit registers combine to give a 24-bit frequency register.
 
-The Music 5000 runs of a 6MHz clock and takes 128 clock cycles to update all channels. This means each channel is updated at 46.875KHz. Every time the channel is updated, the 24-bit frequency value is added to a phase accumulator. The top 7 bits of the phase accumulate (which looks like a ramp) are then used as in index into the 128-byte Wave Definition.
+The Music 5000 runs off a 6MHz clock and takes 128 clock cycles to update all channels. This means each channel is updated at 46.875KHz. Every time the channel is updated, the 24-bit frequency value is added to a phase accumulator. The top 7 bits of the phase accumulate (which look like a ramp) are then used as in index into the 128-byte Wave Definition.
 
 Here's an example.
 
-Assume the Wave Definition contains a single cycle of a Sin wave, and you want to generate a 1KHz tone.
+Assume the Wave Definition contains a single cycle of a sine wave, and you want to generate a 1.0 KHz tone.
 
 The frequency register needs to be set to: 
 *   2^24 * 1.0 / 48.875 
@@ -184,7 +184,7 @@ The register is unused because at this time the Wave RAM is performing processor
 
 | Bit | Description | 
 |----------|----------------|
-| Bits 7-4 | Selects Waveform Number |
+| Bits 7-4 | Waveform Number |
 | Bits 3-0 | Unused |
 
 ### Amplitude Register
@@ -195,9 +195,11 @@ The register is unused because at this time the Wave RAM is performing processor
 |----------|----------------|
 | Bits 7-0 | Log Amplitude for the Channel |
 
-The mimimum amplitude is &00.
+The minimum amplitude is &00.
 
 The maximum amplitude is &80.
+
+Values below &40 are inaudible.
 
 Values above &80 seem to cause distortion.
 
@@ -216,14 +218,6 @@ The stereo position allows 3-bit stereo position control (7 possible positions) 
 
 | Value | Left  | Right |
 |-------|-------|-------|
-| 0000  | 100%  |    0% | 
-| 0001  | 100%  |    0% |
-| 0010  | 100%  |    0% |
-| 0011  | 100%  |    0% |
-| 0100  | 100%  |    0% |
-| 0101  | 100%  |    0% |
-| 0110  | 100%  |    0% |
-| 0111  | 100%  |    0% |
 | 1000  |   0%  |  100% |
 | 1001  |   0%  |  100% |
 | 1010  |   0%  |  100% |
@@ -232,6 +226,16 @@ The stereo position allows 3-bit stereo position control (7 possible positions) 
 | 1101  |  50%  |   50% |
 | 1110  |  67%  |   33% |
 | 1111  |  83%  |   17% |
+| 0000  | 100%  |    0% | 
+| 0001  | 100%  |    0% |
+| 0010  | 100%  |    0% |
+| 0011  | 100%  |    0% |
+| 0100  | 100%  |    0% |
+| 0101  | 100%  |    0% |
+| 0110  | 100%  |    0% |
+| 0111  | 100%  |    0% |
+
+Typically you will see &D (1101) used, which centres the channel
 
 ## Default Channel Register Values
 
@@ -256,13 +260,13 @@ The below table illustrates the initial values of the channel registers when AMP
     E0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Amplitude)
     F0: 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D    (Control)
 
-The blank entries indicates locations that appear not be be written.
+The blank entries indicate locations that appear not be be written by the AMPLE initialization code.
 
 The initial frequency value of &16DBE (93630) corresponds to a frequency of:
 - (6MHz / 128) / (2^24 / 93630)
 - = 261.5992 Hz
 
-Middle C happens to be 261.625565 Hz (which could correspond to 93639). I'm not sure why the numbers don't quite match up.
+Middle C happens to be 261.625565 Hz (which would correspond to 93639). I'm not sure why the numbers don't quite match up.
 
 A program to generate this table is shown below:
 
@@ -278,11 +282,11 @@ A program to generate this table is shown below:
 
 ## Example of using Frequency Modulation
 
-Here we will setup channel 0 to cause channel 1 to modulate between two different frequencies
+In this example we will configure channel 0 to cause channel 1 to modulate between two different frequencies.
 
 First, load some Wave Definitions by running AMPLE and playing some music (e.g. concert) then hit break followed by control break to get back to BASIC.
 
-Next, set channel 0 to a very low frequency (a couple of Hz)
+Next, set channel 0 to a very low frequency (a couple of Hz):
 
     ?&FD00=&00
     ?&FD10=&05
@@ -291,7 +295,7 @@ Next, set channel 0 to a very low frequency (a couple of Hz)
     ?&FD60=&00 ;; Min amplitude
     ?&FD70=&2D ;; Set bit 5 to modulate adjacent channel
 
-Next, set channel 1 normal registers to (approx middle C)
+Next, set channel 1 "normal" registers to (approx middle C):
 
     ?&FD00=&BE
     ?&FD10=&6D
@@ -300,7 +304,7 @@ Next, set channel 1 normal registers to (approx middle C)
     ?&FD60=&70 ;; Normal volume
     ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
 
-Finally, set channel 1 alternative registers to a higher frequency
+Finally, set channel 1 "alternative" registers to a higher frequency:
 
     ?&FD00=&BE
     ?&FD10=&6D
@@ -309,7 +313,7 @@ Finally, set channel 1 alternative registers to a higher frequency
     ?&FD60=&70 ;; Normal volume
     ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
 
-You should now hear a sound like a two-tone siren.
+You should now hear a sound like a old two-tone police car siren.
 
 The modulation frequency can be adjusted by writing different values to ?&FD10.
 
