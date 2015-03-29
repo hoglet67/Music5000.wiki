@@ -80,7 +80,7 @@ The registers for a channel are organized as follows:
 | &10  | Frequency Med  |
 | &20  | Frequency Hi   |
 | &30  | unused - wave access timeslot  |
-| &40  | unused - process accces timeslot  |
+| &40  | unused - process access timeslot  |
 | &50  | Waveform       |
 | &60  | Amplitude      |
 | &70  | Control        |
@@ -92,7 +92,7 @@ The registers for a channel are organized as follows:
 | Bit | Description | 
 |----------|----------------|
 | Bits 7-1 | Bits 7-1 of 24-bit Frequency |
-| Bits 0 |  Channel Disable |
+| Bit 0 |  Channel Disable |
 
 * Mid Byte: Register Address: Channel Base + &10
 
@@ -120,9 +120,11 @@ The frequency register needs to be set to:
 * = &053CE3
 
 So:
-* Frequency Lo = &E3
+* Frequency Lo = &E2
 * Frequency Mid = &3C
 * Frequency Hi = &05
+
+Bit 0 of Frequency Lo must be zero, or the channel is disabled.
 
 ## Unused Register
 
@@ -201,7 +203,34 @@ The stereo position allows 3-bit stereo position control (7 possible positions) 
 
 # Default Channel Register Values
 
-    00: BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE
+The below table illustrates the initial values of the channel registers when AMPLE has initialized.
+
+        00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+    00: BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE    (Freq Lo)
+    10: 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D    (Freq Mid)
+    20: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01    (Freq Hi)
+    30:                                                    (Unused)
+    40:                                                    (Unused)
+    50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Waveform)
+    60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Amplitude)
+    70: 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D    (Control)
+
+    80:    BE    BE    BE    BE    BE    BE    BE    BE    (Freq Lo)
+    90:    6D    6D    6D    6D    6D    6D    6D    6D    (Freq Mid)
+    A0:    01    01    01    01    01    01    01    01    (Freq Hi)
+    B0:                                                    (Unused)
+    C0:                                                    (Unused)
+    D0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Waveform)
+    E0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Amplitude)
+    F0: 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D    (Control)
+
+The blank entries indicates locations that appear not be be written.
+
+The initial frequency value of &16DBE (93630) corresponds to a frequency of:
+- (6MHz / 128) / (2^24 / 93630)
+- = 261.5992 Hz
+
+Middle C happens to be 261.625565 Hz (which could correspond to 93639). I'm not sure why the numbers don't quite match up.
 
 # References
 
