@@ -1,6 +1,6 @@
 # Music 5000 FPGA Notes
 
-# Wave RAM
+## Wave RAM
 
 The registers in the Music 5000 hardware are implemented as a 2048 byte block of memory, called the Wave RAM. All functionality of the Music 5000 is controlled by writing to locations in the Wave RAM.
 
@@ -12,7 +12,7 @@ The Wave RAM serves two purposes:
 
 The reason for the paired channel registers is to support complex forms of frequency modulation. For example, the it is possible to program the different characteristics in each channel in the pair (e.g. different frequencies), and then use the adjacent channel to control the switching between them. The hardware can support cascading of more than two channels, but this is never used by the Music 5000 software.
 
-# Register Addressing
+## Register Addressing
 
 The Wave RAM interfaces to the BBC using the 1MHz Bus and appears as eight 256 byte pages of memory that can be individually paged in to &FD00-&FDFF.
 
@@ -28,7 +28,7 @@ If the top nibble is not "0011", writes to &FDxx will be ignored. This allows mu
 
 In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA version, they can also be read back, because the FPGA uses a true dual-port RAM.
 
-# Memory Map Summary
+## Wave RAM Memory Map Summary
 
 | Bank | &FCFF | &FDxx Address | Function             |
 |------|-------|---------------|----------------------|
@@ -115,7 +115,7 @@ The registers for a channel are organized as follows:
 | &60  | Amplitude      |
 | &70  | Control        |
 
-## Frequency Register
+### Frequency Register
 
 * Lo byte: Register Address: Channel Base + &00
 
@@ -156,7 +156,7 @@ So:
 
 Bit 0 of Frequency Lo must be zero, or the channel is disabled.
 
-## Unused Register
+### Unused Register
 
 * Register Address: Channel Base + &30
 
@@ -166,7 +166,7 @@ Bit 0 of Frequency Lo must be zero, or the channel is disabled.
 
 The register is unused because at this time the Wave RAM is performing waveform lookup cycle.
 
-## Unused Register
+### Unused Register
 
 * Register  Address: Channel Base + &40
 
@@ -176,7 +176,7 @@ The register is unused because at this time the Wave RAM is performing waveform 
 
 The register is unused because at this time the Wave RAM is performing processor access cycle.
 
-## Waveform Register
+### Waveform Register
 
 * Register Address: Channel Base + &50
 
@@ -185,7 +185,7 @@ The register is unused because at this time the Wave RAM is performing processor
 | Bits 7-4 | Selects Waveform Number |
 | Bits 3-0 | Unused |
 
-## Amplitude Register
+### Amplitude Register
 
 * Register Address: Channel Base + &60
 
@@ -199,7 +199,7 @@ The maximum amplitude is &80.
 
 Values above &80 seem to cause distortion.
 
-## Control Register
+### Control Register
 
 * Register Address: Channel Base + &70
 
@@ -231,7 +231,7 @@ The stereo position allows 3-bit stereo position control (7 possible positions) 
 | 1110  |  67%  |   33% |
 | 1111  |  83%  |   17% |
 
-# Default Channel Register Values
+## Default Channel Register Values
 
 The below table illustrates the initial values of the channel registers when AMPLE has initialized.
 
@@ -274,7 +274,7 @@ A program to generate this table is shown below:
     80  PRINT
     90  NEXT
 
-# Example of using Frequency Modulation
+## Example of using Frequency Modulation
 
 Here we will setup channel 0 to cause channel 1 to modulate between two different frequencies
 
@@ -311,10 +311,10 @@ You should now hear a sound like a two-tone siren.
 
 The modulation frequency can be adjusted by writing different values to ?&FD10.
 
-# References
+## References
 
-[The original Music 5000 schematic](http://www.retro-kit.co.uk/user/custom/Acorn/3rdParty/Hybrid/documents/HybridTechnologyHTMusicSynthesiser-Schematic.pdf)
+The original [Music 5000 schematic](http://www.retro-kit.co.uk/user/custom/Acorn/3rdParty/Hybrid/documents/HybridTechnologyHTMusicSynthesiser-Schematic.pdf).
 
-A description of [How Music 5000 Works](http://www.colinfraser.com/m5000/m5-eti.htm) from ETI (Electronics Today International):
+A description of [How Music 5000 Works](http://www.colinfraser.com/m5000/m5-eti.htm) from ETI (Electronics Today International).
 
 The datasheet for the [AM6070 Companding DAC](http://www.synfo.nl/datasheets/AM6070.pdf).
