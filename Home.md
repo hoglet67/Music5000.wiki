@@ -20,75 +20,66 @@ All functionality of the Music 5000 is controlled by writing to locations in the
 
 # Memory Map Summary
 
-| Bank | Address | Function             |
-|------|---------|----------------------|
-| 0    | &00-&7F | Wave 0 Definition    |
-| 0    | &80-&8F | Wave 1 Definition    |
-| 1    | &00-&7F | Wave 2 Definition    |
-| 1    | &80-&8F | Wave 3 Definition    |
-| 2    | &00-&7F | Wave 4 Definition    |
-| 2    | &80-&8F | Wave 5 Definition    |
-| 3    | &00-&7F | Wave 6 Definition    |
-| 3    | &80-&8F | Wave 7 Definition    |
-| 4    | &00-&7F | Wave 8 Definition    |
-| 4    | &80-&8F | Wave 9 Definition    |
-| 5    | &00-&7F | Wave 10 Definition   |
-| 5    | &80-&8F | Wave 11 Definition   |
-| 6    | &00-&7F | Wave 12 Definition   |
-| 6    | &80-&8F | Wave 13 Definition   |
-| 7    | &00-&07 | Channel 0 Registers  |
-| 7    | &08-&0F | Channel 1 Registers  |
-| 7    | &10-&17 | Channel 2 Registers  |
-| 7    | &18-&1F | Channel 3 Registers  |
-| 7    | &20-&27 | Channel 4 Registers  |
-| 7    | &28-&2F | Channel 5 Registers  |
-| 7    | &30-&37 | Channel 6 Registers  |
-| 7    | &38-&3F | Channel 7 Registers  |
-| 7    | &40-&47 | Channel 8 Registers  |
-| 7    | &48-&4F | Channel 9 Registers  |
-| 7    | &50-&57 | Channel 10 Registers |
-| 7    | &58-&5F | Channel 11 Registers |
-| 7    | &60-&67 | Channel 12 Registers |
-| 7    | &68-&6F | Channel 13 Registers |
-| 7    | &70-&77 | Channel 14 Registers |
-| 7    | &78-&7F | Channel 15 Registers |
-| 7    | &80-&87 | Channel 0 Registers (alternative set)  |
-| 7    | &88-&8F | Channel 1 Registers (alternative set)  |
-| 7    | &90-&97 | Channel 2 Registers (alternative set)  |
-| 7    | &98-&9F | Channel 3 Registers (alternative set)  |
-| 7    | &A0-&A7 | Channel 4 Registers (alternative set)  |
-| 7    | &A8-&AF | Channel 5 Registers (alternative set)  |
-| 7    | &B0-&B7 | Channel 6 Registers (alternative set)  |
-| 7    | &B8-&BF | Channel 7 Registers (alternative set)  |
-| 7    | &C0-&C7 | Channel 8 Registers (alternative set)  |
-| 7    | &C8-&CF | Channel 9 Registers (alternative set)  |
-| 7    | &D0-&D7 | Channel 10 Registers (alternative set) |
-| 7    | &D8-&DF | Channel 11 Registers (alternative set) |
-| 7    | &E0-&E7 | Channel 12 Registers (alternative set) |
-| 7    | &E8-&EF | Channel 13 Registers (alternative set) |
-| 7    | &F0-&F7 | Channel 14 Registers (alternative set) |
-| 7    | &F8-&FF | Channel 15 Registers (alternative set) |
+| Bank | &FCFF | &FDxx Address | Function             |
+|------|-------|---------------|----------------------|
+| 0    | &30   | &00-&7F | Wave 0 Definition    |
+| 0    | &30   | &80-&8F | Wave 1 Definition    |
+| 1    | &32   | &00-&7F | Wave 2 Definition    |
+| 1    | &32   | &80-&8F | Wave 3 Definition    |
+| 2    | &34   | &00-&7F | Wave 4 Definition    |
+| 2    | &34   | &80-&8F | Wave 5 Definition    |
+| 3    | &36   | &00-&7F | Wave 6 Definition    |
+| 3    | &36   | &80-&8F | Wave 7 Definition    |
+| 4    | &38   | &00-&7F | Wave 8 Definition    |
+| 4    | &38   | &80-&8F | Wave 9 Definition    |
+| 5    | &3A   | &00-&7F | Wave 10 Definition   |
+| 5    | &3A   | &80-&8F | Wave 11 Definition   |
+| 6    | &3C   | &00-&7F | Wave 12 Definition   |
+| 6    | &3C   | &80-&8F | Wave 13 Definition   |
+| 7    | &3E   | &00-&0F | Channel Frequency Lo Registers  |
+| 7    | &3E   | &10-&1F | Channel Frequency Mid Registers  |
+| 7    | &3E   | &20-&2F | Channel Frequency Hi Registers  |
+| 7    | &3E   | &30-&4F | Unused  |
+| 7    | &3E   | &50-&5F | Channel Waveform Registers  |
+| 7    | &3E   | &60-&6F | Channel Amplitude Registers  |
+| 7    | &3E   | &70-&7F | Channel Control Registers  |
+| 7    | &3E   | &80-&8F | Channel Frequency Lo Registers (Alternative Set) |
+| 7    | &3E   | &90-&9F | Channel Frequency Mid Registers (Alternative Set) |
+| 7    | &3E   | &A0-&AF | Channel Frequency Hi Registers (Alternative Set) |
+| 7    | &3E   | &B0-&CF | Unused  |
+| 7    | &3E   | &D0-&DF | Channel Waveform Registers (Alternative Set) |
+| 7    | &3E   | &E0-&EF | Channel Amplitude Registers (Alternative Set) |
+| 7    | &3E   | &F0-&FF | Channel Control Registers (Alternative Set) |
+
+# TODO: Work out correct channel numbers, as the wave address bus re-orders the bits.
+"111" & index & addr(0) & addr(2) & addr(1) & addr(3) & addr(6) & addr(5) & addr(4);
 
 # Wave RAM Details
 
 The Wave RAM serves two purposes
 
-1. It stores wave definitions for 14 distinct waveforms. Each waveform is represented as 128 8-bit logarithmic samples (logarithmic because the Music 5000 uses a Companding DAC).
+1. It stores Wave Definitions for 14 distinct waveforms. Each waveform is represented as 128 8-bit logarithmic samples (logarithmic because the Music 5000 uses a Companding DAC).
 
 1. It stores control register definitions for each of the 16 voices. Each voice is made up of a pair of channels, and each channel is controlled by 8 separate registers.
+
+## Wave Definitions
+
+TODO: Add diagrams of standard waveforms
+
+## Channel Definitions
 
 The registers for a channel are organized as follows:
 
 | Register Offset   | Name           |   
 |-------------------|----------------|
-| 0  | Frequency Lo   |
-| 1  | Frequency Med  |
-| 2  | Frequency Hi   |
-| 3  | unused - wave access timeslot  |
-| 4  | unused - process accces timeslot  |
-| 5  | Waveform       |
-| 6  | Amplitude      |
-| 7  | Control        |
+| &00  | Frequency Lo   |
+| &10  | Frequency Med  |
+| &20  | Frequency Hi   |
+| &30  | unused - wave access timeslot  |
+| &40  | unused - process accces timeslot  |
+| &50  | Waveform       |
+| &60  | Amplitude      |
+| &70  | Control        |
 
 ## Frequency Register (Lo Byte)
 
@@ -122,14 +113,14 @@ The registers for a channel are organized as follows:
 * Beeb Address: Channel Base + 3
 * Hardware Pipeline Address: S6
 
-The register is unused, because at this time the Wave RAM is performing waveform lookup cycle.
+The register is unused because at this time the Wave RAM is performing waveform lookup cycle.
 
 ## Unused Register
 
 * Beeb Address: Channel Base + 4
 * Hardware Pipeline Address: S1
 
-The register is unused, because at this time the Wave RAM is performing processor access cycle.
+The register is unused because at this time the Wave RAM is performing processor access cycle.
 
 ## Waveform Register
 
