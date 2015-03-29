@@ -61,11 +61,6 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 | 7    | &3E   | &E0-&EF | Channel 0-15 Amplitude Registers (Alt) |
 | 7    | &3E   | &F0-&FF | Channel 0-15 Control Registers (Alt) |
 
-Note: The layout of the channel registers is driven from a re-ordering of the WaveRAM address bus bits when accessed by the Music FPGA controller:
-* "111" & index & addr(0) & addr(2) & addr(1) & addr(3) & addr(6) & addr(5) & addr(4);
-
-I'm not 100% sure I have this worked out correctly!
-
 ## Wave Definitions
 
 TODO: Add diagrams of standard waveforms
