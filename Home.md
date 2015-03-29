@@ -120,7 +120,7 @@ The frequency register needs to be set to:
 
 So:
 * Frequency Lo = &E3
-* Frequency Mid = &53
+* Frequency Mid = &3C
 * Frequency Hi = &05
 
 ## Unused Register
