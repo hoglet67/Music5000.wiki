@@ -63,7 +63,7 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 
 ## Wave Definitions
 
-![](https://github.com/hoglet67/Music5000/blob/master/doc/Wave00.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE00.gif)
 
 A program to display these wave definitions is shown below:
 
