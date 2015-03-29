@@ -10,7 +10,7 @@ The Wave RAM serves two purposes:
 
 1. It stores the Channel Registers for each of the 16 Voices. Each voice is made up of a pair of channels (a normal and an alternative), and each channel is controlled by 6 separate registers (frequency lo, frequency mid, frequency hi, amplitude, waveform and control)
 
-The reason for the paired channel registers is to support complex forms of frequency modulation. For example, the it is possible to program the different characteristics in each channel in the pair (e.g. different frequencies), and then use the adjacent channel to control the toggling between them. The hardware can support cascading of more than two channels, but this is never used by the Music 5000 software.
+The reason for the paired channel registers is to support complex forms of frequency modulation. For example, the it is possible to program the different characteristics in each channel in the pair (e.g. different frequencies), and then use the adjacent channel to control the switching between them. The hardware can support cascading of more than two channels, but this is never used by the Music 5000 software.
 
 # Register Addressing
 
@@ -20,13 +20,13 @@ The Wave RAM is "addressed" by writing the value "0011BBBx" to the paging regist
 
 | Bit | Description | 
 |----------|----------------|
-| Bit 7-4 | Write gate - must be 0011 for the registers to be paged in |
-| Bit 3-1 | Selects one of eight pages of registers |
+| Bit 7-4 | Write gate - must be 0011 for the Wave RAM to be paged in |
+| Bit 3-1 | Selects one of eight pages of the Wave RAM |
 | Bit 0 | Unused |
 
-If the top nibble is not "0011", writes to &FDxx will be ignored. This allows multiple Hybrid devices to be connected in parallel.
+If the top nibble is not "0011", writes to &FDxx will be ignored. This allows multiple Hybrid devices (e.g. the Music 3000 Expander) to be connected in parallel.
 
-In the original hardware, addresses &FD00-&FDFF are write only. In the FPGA version, they can also be read back, because the FPGA uses a true dual-port RAM.
+In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA version, they can also be read back, because the FPGA uses a true dual-port RAM.
 
 # Memory Map Summary
 
