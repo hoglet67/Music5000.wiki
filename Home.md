@@ -201,7 +201,7 @@ The stereo position allows 3-bit stereo position control (7 possible positions) 
 
 # Default Channel Register Values
 
-    xxxx
+    00: BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE
 
 # References
 
