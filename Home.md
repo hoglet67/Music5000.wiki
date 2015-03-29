@@ -46,20 +46,20 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 | 5    | &3A   | &80-&8F | Wave 11 Definition   |
 | 6    | &3C   | &00-&7F | Wave 12 Definition   |
 | 6    | &3C   | &80-&8F | Wave 13 Definition   |
-| 7    | &3E   | &00-&0F | Channel Frequency Lo Registers  |
-| 7    | &3E   | &10-&1F | Channel Frequency Mid Registers  |
-| 7    | &3E   | &20-&2F | Channel Frequency Hi Registers  |
+| 7    | &3E   | &00-&0F | Channel 0-15 Frequency Lo Registers  |
+| 7    | &3E   | &10-&1F | Channel 0-15 Frequency Mid Registers  |
+| 7    | &3E   | &20-&2F | Channel 0-15 Frequency Hi Registers  |
 | 7    | &3E   | &30-&4F | Unused  |
-| 7    | &3E   | &50-&5F | Channel Waveform Registers  |
-| 7    | &3E   | &60-&6F | Channel Amplitude Registers  |
-| 7    | &3E   | &70-&7F | Channel Control Registers  |
-| 7    | &3E   | &80-&8F | Channel Frequency Lo Registers (Alternative) |
-| 7    | &3E   | &90-&9F | Channel Frequency Mid Registers (Alternative) |
-| 7    | &3E   | &A0-&AF | Channel Frequency Hi Registers (Alternative) |
+| 7    | &3E   | &50-&5F | Channel 0-15 Waveform Registers  |
+| 7    | &3E   | &60-&6F | Channel 0-15 Amplitude Registers  |
+| 7    | &3E   | &70-&7F | Channel 0-15 Control Registers  |
+| 7    | &3E   | &80-&8F | Channel 0-15 Frequency Lo Registers (Alt) |
+| 7    | &3E   | &90-&9F | Channel 0-15 Frequency Mid Registers (Alt) |
+| 7    | &3E   | &A0-&AF | Channel 0-15 Frequency Hi Registers (Alt) |
 | 7    | &3E   | &B0-&CF | Unused  |
-| 7    | &3E   | &D0-&DF | Channel Waveform Registers (Alternative) |
-| 7    | &3E   | &E0-&EF | Channel Amplitude Registers (Alternative) |
-| 7    | &3E   | &F0-&FF | Channel Control Registers (Alternative) |
+| 7    | &3E   | &D0-&DF | Channel 0-15 Waveform Registers (Alt) |
+| 7    | &3E   | &E0-&EF | Channel 0-15 Amplitude Registers (Alt) |
+| 7    | &3E   | &F0-&FF | Channel 0-15 Control Registers (Alt) |
 
 Note: The layout of the channel registers is driven from a re-ordering of the WaveRAM address bus bits when accessed by the Music FPGA controller:
 * "111" & index & addr(0) & addr(2) & addr(1) & addr(3) & addr(6) & addr(5) & addr(4);
