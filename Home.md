@@ -43,16 +43,18 @@ All functionality of the Music 5000 is controlled by writing to locations in the
 | 7    | &3E   | &50-&5F | Channel Waveform Registers  |
 | 7    | &3E   | &60-&6F | Channel Amplitude Registers  |
 | 7    | &3E   | &70-&7F | Channel Control Registers  |
-| 7    | &3E   | &80-&8F | Channel Frequency Lo Registers (Alternative Set) |
-| 7    | &3E   | &90-&9F | Channel Frequency Mid Registers (Alternative Set) |
-| 7    | &3E   | &A0-&AF | Channel Frequency Hi Registers (Alternative Set) |
+| 7    | &3E   | &80-&8F | Channel Frequency Lo Registers (Alternative) |
+| 7    | &3E   | &90-&9F | Channel Frequency Mid Registers (Alternative) |
+| 7    | &3E   | &A0-&AF | Channel Frequency Hi Registers (Alternative) |
 | 7    | &3E   | &B0-&CF | Unused  |
-| 7    | &3E   | &D0-&DF | Channel Waveform Registers (Alternative Set) |
-| 7    | &3E   | &E0-&EF | Channel Amplitude Registers (Alternative Set) |
-| 7    | &3E   | &F0-&FF | Channel Control Registers (Alternative Set) |
+| 7    | &3E   | &D0-&DF | Channel Waveform Registers (Alternative) |
+| 7    | &3E   | &E0-&EF | Channel Amplitude Registers (Alternative) |
+| 7    | &3E   | &F0-&FF | Channel Control Registers (Alternative) |
 
-# TODO: Work out correct channel numbers, as the wave address bus re-orders the bits.
-"111" & index & addr(0) & addr(2) & addr(1) & addr(3) & addr(6) & addr(5) & addr(4);
+Note: The layout of the channel registers is driven from a re-ordering of the WaveRAM address bus bits when accessed by the Music FPGA controller:
+* "111" & index & addr(0) & addr(2) & addr(1) & addr(3) & addr(6) & addr(5) & addr(4);
+
+I'm not 100% sure I have this worked out correctly!
 
 # Wave RAM Details
 
