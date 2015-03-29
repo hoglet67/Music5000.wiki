@@ -232,6 +232,38 @@ The initial frequency value of &16DBE (93630) corresponds to a frequency of:
 
 Middle C happens to be 261.625565 Hz (which could correspond to 93639). I'm not sure why the numbers don't quite match up.
 
+# Example of using Frequency Modulation
+
+Here we will setup channel 0 to cause channel 1 to modulate between two different frequencies
+
+First, set channel 0 to a very low frequency (a couple of Hz)
+    ?&FD00=&00
+    ?&FD10=&05
+    ?&FD20=&00
+    ?&FD50=&00 ;; Waveform 0 is a square wave
+    ?&FD60=&00 ;; Min amplitude
+    ?&FD70=&2D ;; Set bit 5 to modulate adjacent channel
+
+Next, set channel 1 normal registers to (approx middle C)
+    ?&FD00=&BE
+    ?&FD10=&6D
+    ?&FD20=&01
+    ?&FD50=&C0 ;; Waveform 12 is a sin wave
+    ?&FD60=&70 ;; Normal volume
+    ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
+
+Finally, set channel 1 alternative registers to a higher frequency
+    ?&FD00=&BE
+    ?&FD10=&6D
+    ?&FD20=&02
+    ?&FD50=&C0 ;; Waveform 12 is a sin wave
+    ?&FD60=&70 ;; Normal volume
+    ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
+
+You could now hear a sound like a two-tone siren.
+
+The modulation frequency can be adjusted by writing different values to &FD10.
+
 # References
 
 The original schematic:
