@@ -265,6 +265,7 @@ A program to generate this table is shown below:
 Here we will setup channel 0 to cause channel 1 to modulate between two different frequencies
 
 First, set channel 0 to a very low frequency (a couple of Hz)
+
     ?&FD00=&00
     ?&FD10=&05
     ?&FD20=&00
@@ -273,6 +274,7 @@ First, set channel 0 to a very low frequency (a couple of Hz)
     ?&FD70=&2D ;; Set bit 5 to modulate adjacent channel
 
 Next, set channel 1 normal registers to (approx middle C)
+
     ?&FD00=&BE
     ?&FD10=&6D
     ?&FD20=&01
@@ -281,6 +283,7 @@ Next, set channel 1 normal registers to (approx middle C)
     ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
 
 Finally, set channel 1 alternative registers to a higher frequency
+
     ?&FD00=&BE
     ?&FD10=&6D
     ?&FD20=&02
