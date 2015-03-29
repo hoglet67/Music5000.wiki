@@ -65,28 +65,30 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 
 ## Wave Definitions
 
-The format of a wave definition is 128 8-bit samples.
+The format of each Wave Definition is 128 consecutive 8-bit samples.
 
 | Bit | Description | 
 |----------|----------------|
 | Bit 7 | Sign bit (0 for positive, 1 for negative) |
 | Bit 6-0 |  Wave value |
 
-The Music 5000 uses an AM6070 companding DAC. This means that the values stored in the wave table need to be carefully encoded to match the transfer characteristic of the DAC. This uses the Bell System u-225 logarithmic law which can be written as:
+The Music 5000 uses an AM6070 companding DAC. This means that the values stored in the Wave Definition need to be carefully encoded to match the transfer characteristic of the DAC.
+
+This uses the Bell System u-225 logarithmic law which can be written as:
 * Y = 0.18 ln (1 + u |X|) sgn(X)
 where:
 * X = the encoder input (normalized to the range -1.0 to +1.0)
 * Y = the encoder output (normalized to the range -1.0 to +1.0)
 * u = 255
 
-To the 7-bit values to write into the Music 5000 wave table, use:
+To calculate the 7-bit values to write into the Music 5000 wave table, use:
 * Y = 22.903 ln (1 + 255 |X|)
 where:
 * X = the waveform input (normalized to the range -1.0 to +1.0, e.g. a sine wave)
 * e.g. when X=0.0, Y=0
 * e.g. when X=1.0, Y=127
 
-This value goes in bits 6 to 0, and bit 7 is the sign bit (i.e. sign-and-mangnitude representation, not two's compliment).
+This value goes in bits 6 to 0 of the sample, and bit 7 is the sign bit (i.e. sign-and-mangnitude representation, not two's compliment).
 
 ## Standard Wave Definitions
 
