@@ -1,10 +1,24 @@
 # Music 5000 FPGA Notes
 
-# Register Description
+# Wave RAM
 
-The registers in the Music 5000 hardware are implemented as a 2048 byte block of memory, known as the Wave RAM. The Wave RAM interfaces to the BBC 1MHz Bus, and appears as eight 256 byte pages of memory that can be individually paged in to &FD00-&FDFF.
+The registers in the Music 5000 hardware are implemented as a 2048 byte block of memory, called the Wave RAM. 
 
-The Music 5000 is "addressed" by writing the value "0011BBBx" to the paging register at &FCFF.
+All functionality of the Music 5000 is controlled by writing to locations in the 2048 byte Wave RAM.
+
+The Wave RAM serves two purposes
+
+1. It stores the Wave Definitions for 14 distinct waveforms. Each waveform is represented as 128 8-bit logarithmic samples (logarithmic because the Music 5000 uses a Companding DAC).
+
+1. It stores the Channel Registers for each of the 16 Voices. Each voice is made up of a pair of channels (a normal and an alternative), and each channel is controlled by 8 separate registers.
+
+The reason for the paired channel registers is to support complex forms of frequency modulation. For example, the it is possible to program the different characteristics in each channel in the pair (e.g. different frequencies), and then use the adjacent channel to control the toggling between them. The hardware can support cascading of more than two channels, but this is never used by the Music 5000 software.
+
+# Register Addressing
+
+The Wave RAM interfaces to the BBC using the 1MHz Bus and appears as eight 256 byte pages of memory that can be individually paged in to &FD00-&FDFF.
+
+The Wave RAM is "addressed" by writing the value "0011BBBx" to the paging register at &FCFF.
 
 | Bit | Description | 
 |----------|----------------|
@@ -12,11 +26,9 @@ The Music 5000 is "addressed" by writing the value "0011BBBx" to the paging regi
 | Bit 3-1 | Selects one of eight pages of registers |
 | Bit 0 | Unused |
 
-If the top nibble is not "0011", writes to &FDxx will be ignored. This allows multiple devices to be connected in parallel.
+If the top nibble is not "0011", writes to &FDxx will be ignored. This allows multiple Hybrid devices to be connected in parallel.
 
-In the original hardware, &FD00-&FDFF was write only. In the FPGA version, data can also be read back.
-
-All functionality of the Music 5000 is controlled by writing to locations in the 2048 byte Wave RAM.
+In the original hardware, addresses &FD00-&FDFF are write only. In the FPGA version, they can also be read back, because the FPGA uses a true dual-port RAM.
 
 # Memory Map Summary
 
@@ -56,19 +68,11 @@ Note: The layout of the channel registers is driven from a re-ordering of the Wa
 
 I'm not 100% sure I have this worked out correctly!
 
-# Wave RAM Details
-
-The Wave RAM serves two purposes
-
-1. It stores Wave Definitions for 14 distinct waveforms. Each waveform is represented as 128 8-bit logarithmic samples (logarithmic because the Music 5000 uses a Companding DAC).
-
-1. It stores control register definitions for each of the 16 voices. Each voice is made up of a pair of channels, and each channel is controlled by 8 separate registers.
-
 ## Wave Definitions
 
 TODO: Add diagrams of standard waveforms
 
-## Channel Definitions
+## Channel Registers
 
 The registers for a channel are organized as follows:
 
@@ -85,8 +89,7 @@ The registers for a channel are organized as follows:
 
 ## Frequency Register (Lo Byte)
 
-* Beeb Address: Channel Base + 0
-* Hardware Pipeline Address: S0
+* Register Address: Channel Base + &00
 
 | Bit | Description | 
 |----------|----------------|
@@ -94,8 +97,7 @@ The registers for a channel are organized as follows:
 
 ## Frequency Register (Mid Byte)
 
-* Beeb Address: Channel Base + 1
-* Hardware Pipeline Address: S2
+* Beeb Address: Channel Base + &10
 
 | Bit | Description | 
 |----------|----------------|
@@ -103,8 +105,7 @@ The registers for a channel are organized as follows:
 
 ## Frequency Register (Hi Byte)
 
-* Beeb Address: Channel Base + 2
-* Hardware Pipeline Address: S4
+* Register  Address: Channel Base + &20
 
 | Bit | Description | 
 |----------|----------------|
@@ -112,22 +113,27 @@ The registers for a channel are organized as follows:
 
 ## Unused Register
 
-* Beeb Address: Channel Base + 3
-* Hardware Pipeline Address: S6
+* Register Address: Channel Base + &30
+
+| Bit | Description | 
+|----------|----------------|
+| Bits 7-0 | Unused |
 
 The register is unused because at this time the Wave RAM is performing waveform lookup cycle.
 
 ## Unused Register
 
-* Beeb Address: Channel Base + 4
-* Hardware Pipeline Address: S1
+* Register  Address: Channel Base + &40
+
+| Bit | Description | 
+|----------|----------------|
+| Bits 7-0 | Unused |
 
 The register is unused because at this time the Wave RAM is performing processor access cycle.
 
 ## Waveform Register
 
-* Beeb Address: Channel Base + 5
-* Hardware Pipeline Address: S3
+* Register Address: Channel Base + &50
 
 | Bit | Description | 
 |----------|----------------|
@@ -136,8 +142,7 @@ The register is unused because at this time the Wave RAM is performing processor
 
 ## Amplitude Register
 
-* Beeb Address: Channel Base + 6
-* Hardware Pipeline Address: S5
+* Register Address: Channel Base + &60
 
 | Bit | Description | 
 |----------|----------------|
@@ -145,15 +150,35 @@ The register is unused because at this time the Wave RAM is performing processor
 
 ## Control Register
 
-* Beeb Address: Channel Base + 7
-* Hardware Pipeline Address: S7
+* Register Address: Channel Base + &70
 
 | Bit | Description | 
 |----------|----------------|
-| Bit 5 | Unknown function |
-| Bit 4 | Invert |
+| Bits 7-6 | Unused |
+| Bit 5 | Modulate Adjacent Channel |
+| Bit 4 | Invert Waveform |
 | Bits 3-0 | Stereo Position |
 
+The stereo position allows 3-bit stereo position control (7 possible positions) as follows:
+
+| Value | Left  | Right |
+|-------|-------|-------|
+| 0000  | 100%  |    0% | 
+| 0001  | 100%  |    0% |
+| 0010  | 100%  |    0% |
+| 0011  |  83%  |   17% |
+| 0100  |  67%  |   33% |
+| 0101  |  50%  |   50% |
+| 0110  |  33%  |   67% |
+| 0111  |  17%  |   83% |
+| 1000  |   0%  |  100% |
+| 1001  |   0%  |  100% |
+| 1010  |   0%  |  100% |
+| 1011  |   0%  |  100% |
+| 1100  |   0%  |  100% |
+| 1101  |   0%  |  100% |
+| 1110  |   0%  |  100% |
+| 1111  |   0%  |  100% |
 
 # References
 
