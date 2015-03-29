@@ -64,6 +64,19 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 ## Wave Definitions
 
 ![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE00.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE01.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE02.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE03.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE04.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE05.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE06.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE07.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE08.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE09.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE10.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE11.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE12.gif)
+![](https://github.com/hoglet67/Music5000/blob/master/doc/WAVE13.gif)
 
 A program to display these wave definitions is shown below:
 
