@@ -2,11 +2,9 @@
 
 # Wave RAM
 
-The registers in the Music 5000 hardware are implemented as a 2048 byte block of memory, called the Wave RAM. 
+The registers in the Music 5000 hardware are implemented as a 2048 byte block of memory, called the Wave RAM. All functionality of the Music 5000 is controlled by writing to locations in the Wave RAM.
 
-All functionality of the Music 5000 is controlled by writing to locations in the 2048 byte Wave RAM.
-
-The Wave RAM serves two purposes
+The Wave RAM serves two purposes:
 
 1. It stores the Wave Definitions for 14 distinct waveforms. Each waveform is represented as 128 8-bit logarithmic samples (logarithmic because the Music 5000 uses a Companding DAC).
 
