@@ -324,3 +324,7 @@ The original [Music 5000 schematic](http://www.retro-kit.co.uk/user/custom/Acorn
 A description of [How Music 5000 Works](http://www.colinfraser.com/m5000/m5-eti.htm) from ETI (Electronics Today International).
 
 The datasheet for the [AM6070 Companding DAC](http://www.synfo.nl/datasheets/AM6070.pdf).
+
+## Acknowledgements
+
+Chris Jordan, the original hardware designer, for a very clever design and for being supportive of my efforts to reverse engineer it.
