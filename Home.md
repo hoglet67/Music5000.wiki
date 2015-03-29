@@ -85,29 +85,43 @@ The registers for a channel are organized as follows:
 | &60  | Amplitude      |
 | &70  | Control        |
 
-## Frequency Register (Lo Byte)
+## Frequency Register
 
-* Register Address: Channel Base + &00
+* Lo byte: Register Address: Channel Base + &00
 
 | Bit | Description | 
 |----------|----------------|
 | Bits 7-0 | Bits 7-0 of 24-bit Frequency |
 
-## Frequency Register (Mid Byte)
-
-* Beeb Address: Channel Base + &10
+* Mid Byte: Register Address: Channel Base + &10
 
 | Bit | Description | 
 |----------|----------------|
 | Bits 7-0 | Bits 15-8 of 24-bit Frequency |
 
-## Frequency Register (Hi Byte)
-
-* Register  Address: Channel Base + &20
+* Hi Byte: Register Address: Channel Base + &20
 
 | Bit | Description | 
 |----------|----------------|
 | Bits 7-0 | Bits 23-16 of 24-bit Frequency |
+
+These three 8-bit registers combine to give a 24-bit frequency register.
+
+The Music 5000 runs of a 6MHz clock and takes 128 clock cycles to update all channels. This means each channel is updated at 46.875KHz. Every time the channel is updated, the 24-bit frequency value is added to a phase accumulator. The top 7 bits of the phase accumulate (which looks like a ramp) are then used as in index into the 128-byte Wave Definition.
+
+Here's an example.
+
+Assume the Wave Definition contains a single cycle of a Sin wave, and you want to generate a 1KHz tone.
+
+The frequency register needs to be set to: 
+*   2^24 * 1.0 / 48.875 
+* = 343267
+* = &053CE3
+
+So:
+* Frequency Lo = &E3
+* Frequency Mid = &53
+* Frequency Hi = &05
 
 ## Unused Register
 
