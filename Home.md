@@ -91,7 +91,8 @@ The registers for a channel are organized as follows:
 
 | Bit | Description | 
 |----------|----------------|
-| Bits 7-0 | Bits 7-0 of 24-bit Frequency |
+| Bits 7-1 | Bits 7-1 of 24-bit Frequency |
+| Bits 0 |  Channel Disable |
 
 * Mid Byte: Register Address: Channel Base + &10
 
@@ -160,6 +161,12 @@ The register is unused because at this time the Wave RAM is performing processor
 |----------|----------------|
 | Bits 7-0 | Log Amplitude for the Channel |
 
+The mimimum amplitude is &00.
+
+The maximum amplitude is &80.
+
+Values above &80 seem to cause distortion.
+
 ## Control Register
 
 * Register Address: Channel Base + &70
@@ -178,19 +185,23 @@ The stereo position allows 3-bit stereo position control (7 possible positions) 
 | 0000  | 100%  |    0% | 
 | 0001  | 100%  |    0% |
 | 0010  | 100%  |    0% |
-| 0011  |  83%  |   17% |
-| 0100  |  67%  |   33% |
-| 0101  |  50%  |   50% |
-| 0110  |  33%  |   67% |
-| 0111  |  17%  |   83% |
+| 0011  | 100%  |    0% |
+| 0100  | 100%  |    0% |
+| 0101  | 100%  |    0% |
+| 0110  | 100%  |    0% |
+| 0111  | 100%  |    0% |
 | 1000  |   0%  |  100% |
 | 1001  |   0%  |  100% |
 | 1010  |   0%  |  100% |
-| 1011  |   0%  |  100% |
-| 1100  |   0%  |  100% |
-| 1101  |   0%  |  100% |
-| 1110  |   0%  |  100% |
-| 1111  |   0%  |  100% |
+| 1011  |  17%  |   83% |
+| 1100  |  33%  |   66% |
+| 1101  |  50%  |   50% |
+| 1110  |  67%  |   33% |
+| 1111  |  83%  |   17% |
+
+# Default Channel Register Values
+
+    xxxx
 
 # References
 
