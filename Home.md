@@ -291,9 +291,9 @@ Finally, set channel 1 alternative registers to a higher frequency
     ?&FD60=&70 ;; Normal volume
     ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
 
-You could now hear a sound like a two-tone siren.
+You sould now hear a sound like a two-tone siren.
 
-The modulation frequency can be adjusted by writing different values to &FD10.
+The modulation frequency can be adjusted by writing different values to ?&FD10.
 
 # References
 
