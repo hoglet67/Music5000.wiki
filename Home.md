@@ -278,7 +278,9 @@ A program to generate this table is shown below:
 
 Here we will setup channel 0 to cause channel 1 to modulate between two different frequencies
 
-First, set channel 0 to a very low frequency (a couple of Hz)
+First, load some Wave Definitions by running AMPLE and playing some music (e.g. concert) then hit break followed by control break to get back to BASIC.
+
+Next, set channel 0 to a very low frequency (a couple of Hz)
 
     ?&FD00=&00
     ?&FD10=&05
@@ -305,14 +307,14 @@ Finally, set channel 1 alternative registers to a higher frequency
     ?&FD60=&70 ;; Normal volume
     ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
 
-You sould now hear a sound like a two-tone siren.
+You should now hear a sound like a two-tone siren.
 
 The modulation frequency can be adjusted by writing different values to ?&FD10.
 
 # References
 
-The original schematic:
-http://www.retro-kit.co.uk/user/custom/Acorn/3rdParty/Hybrid/documents/HybridTechnologyHTMusicSynthesiser-Schematic.pdf
+[The original Music 5000 schematic](http://www.retro-kit.co.uk/user/custom/Acorn/3rdParty/Hybrid/documents/HybridTechnologyHTMusicSynthesiser-Schematic.pdf)
 
-A description of the operation from ETI (Electronics Today International):
-http://www.colinfraser.com/m5000/m5-eti.htm
+A description of [How Music 5000 Works](http://www.colinfraser.com/m5000/m5-eti.htm) from ETI (Electronics Today International):
+
+The datasheet for the [AM6070 Companding DAC](http://www.synfo.nl/datasheets/AM6070.pdf).
