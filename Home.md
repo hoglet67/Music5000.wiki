@@ -65,6 +65,27 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 
 TODO: Add diagrams of standard waveforms
 
+A program to display these wave defitions is shown below:
+     10  FOR A=0 TO 13
+     20  MODE 4
+     30  PRINT '"WAVEFORM ";A
+     40  ?&FCFF=A
+     50  B=128*(A MOD 2)
+     60  MOVE 0,512
+     70  PLOT 21,1270,512
+     80  FOR X=0 TO 127
+     90  Y=?(&FD00+B+X)
+    100  S=-8
+    110  IF Y>127 THEN S=-S:Y=Y-128
+    120  Y=512+S*EXP(Y/32)
+    130  IF X=0 MOVE X*10,Y
+    140  IF X<>0 DRAW X*10,Y
+    150  NEXT
+    160  N$=STR$(A)
+    170  IF A<10 N$="0"+N$
+    180  OSCLI("SAVE WAVE"+N$+" 5800 +2800")
+    190  NEXT
+
 ## Channel Registers
 
 The registers for a channel are organized as follows:
@@ -228,17 +249,15 @@ The initial frequency value of &16DBE (93630) corresponds to a frequency of:
 Middle C happens to be 261.625565 Hz (which could correspond to 93639). I'm not sure why the numbers don't quite match up.
 
 A program to generate this table is shown below:
-    5  MODE 0
-   10  @%=3
-   20  ?&FCFF=&3E
-   30  FOR A=0 TO 15
-   35  PRINT~A;
-   40  FOR B=0 TO 15
-   50  PRINT~?(&FD00+A*16+B);
-   60  NEXT
-   70  PRINT
-   80  NEXT
-
+    10  MODE 0:@%=3
+    20  ?&FCFF=&3E
+    30  FOR A=0 TO 15
+    40  PRINT~A;
+    50  FOR B=0 TO 15
+    60  PRINT~?(&FD00+A*16+B);
+    70  NEXT
+    80  PRINT
+    90  NEXT
 
 # Example of using Frequency Modulation
 
