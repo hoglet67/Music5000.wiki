@@ -227,6 +227,19 @@ The initial frequency value of &16DBE (93630) corresponds to a frequency of:
 
 Middle C happens to be 261.625565 Hz (which could correspond to 93639). I'm not sure why the numbers don't quite match up.
 
+A program to generate this table is shown below:
+    5  MODE 0
+   10  @%=3
+   20  ?&FCFF=&3E
+   30  FOR A=0 TO 15
+   35  PRINT~A;
+   40  FOR B=0 TO 15
+   50  PRINT~?(&FD00+A*16+B);
+   60  NEXT
+   70  PRINT
+   80  NEXT
+
+
 # Example of using Frequency Modulation
 
 Here we will setup channel 0 to cause channel 1 to modulate between two different frequencies
