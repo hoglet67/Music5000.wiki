@@ -326,21 +326,21 @@ Next, set channel 0 to a very low frequency (a couple of Hz):
 
 Next, set channel 1 "normal" registers to (approx middle C):
 
-    ?&FD00=&BE
-    ?&FD10=&6D
-    ?&FD20=&01
-    ?&FD50=&C0 ;; Waveform 12 is a sin wave
-    ?&FD60=&70 ;; Normal volume
-    ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
+    ?&FD01=&BE
+    ?&FD11=&6D
+    ?&FD21=&01
+    ?&FD51=&C0 ;; Waveform 12 is a sin wave
+    ?&FD61=&70 ;; Normal volume
+    ?&FD71=&0D ;; Clear bit 5 not modulate adjacent channel
 
 Finally, set channel 1 "alternative" registers to a higher frequency:
 
-    ?&FD00=&BE
-    ?&FD10=&6D
-    ?&FD20=&02
-    ?&FD50=&C0 ;; Waveform 12 is a sin wave
-    ?&FD60=&70 ;; Normal volume
-    ?&FD70=&0D ;; Clear bit 5 not modulate adjacent channel
+    ?&FD81=&BE
+    ?&FD91=&6D
+    ?&FDA1=&02
+    ?&FDD1=&C0 ;; Waveform 12 is a sin wave
+    ?&FDE1=&70 ;; Normal volume
+    ?&FDF1=&0D ;; Clear bit 5 not modulate adjacent channel
 
 You should now hear a sound like a old two-tone police car siren.
 
