@@ -10,9 +10,9 @@ The Wave RAM serves two purposes:
 
 1. It stores the Wave Definitions for 14 distinct waveforms. Each waveform is represented as 128 8-bit logarithmic samples (logarithmic because the Music 5000 uses a Companding DAC).
 
-1. It stores the Channel Registers for each of the 16 Voices. Each voice is made up of a pair of channels (a normal and an alternative), and each channel is controlled by 6 separate registers (frequency lo, frequency mid, frequency hi, amplitude, waveform and control)
+1. It stores the Channel Registers for each of the 16 channels. Each channel has two sets of registers, normal and alternative, each comprising six registers (frequency lo, frequency mid, frequency hi, amplitude, waveform and control).
 
-The reason for the paired channel registers is to support complex forms of frequency modulation. For example, the it is possible to program the different characteristics in each channel in the pair (e.g. different frequencies), and then use the adjacent channel to control the switching between them. The hardware can support cascading of more than two channels, but this is never used by the Music 5000 software.
+The reason for the two sets of registers is to support modulation of any controllable parameter, inc. frequency, amplitude, phase (for synchronisation) etc. For example, it is possible to program different characteristics in each set in one channel (e.g. different frequencies), and then use the channel two positions earlier in the table of sixteen channels to switch between them at audio frequency.
 
 ## Register Addressing
 
