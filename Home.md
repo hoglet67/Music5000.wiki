@@ -35,19 +35,19 @@ In the original hardware, addresses &FD00-&FDFF are write only. In this FPGA ver
 | Bank | &FCFF | &FDxx Address | Function             |
 |------|-------|---------------|----------------------|
 | 0    | &30   | &00-&7F | Wave 0 Definition    |
-| 0    | &30   | &80-&8F | Wave 1 Definition    |
+| 0    | &30   | &80-&FF | Wave 1 Definition    |
 | 1    | &32   | &00-&7F | Wave 2 Definition    |
-| 1    | &32   | &80-&8F | Wave 3 Definition    |
+| 1    | &32   | &80-&FF | Wave 3 Definition    |
 | 2    | &34   | &00-&7F | Wave 4 Definition    |
-| 2    | &34   | &80-&8F | Wave 5 Definition    |
+| 2    | &34   | &80-&FF | Wave 5 Definition    |
 | 3    | &36   | &00-&7F | Wave 6 Definition    |
-| 3    | &36   | &80-&8F | Wave 7 Definition    |
+| 3    | &36   | &80-&FF | Wave 7 Definition    |
 | 4    | &38   | &00-&7F | Wave 8 Definition    |
-| 4    | &38   | &80-&8F | Wave 9 Definition    |
+| 4    | &38   | &80-&FF | Wave 9 Definition    |
 | 5    | &3A   | &00-&7F | Wave 10 Definition   |
-| 5    | &3A   | &80-&8F | Wave 11 Definition   |
+| 5    | &3A   | &80-&FF | Wave 11 Definition   |
 | 6    | &3C   | &00-&7F | Wave 12 Definition   |
-| 6    | &3C   | &80-&8F | Wave 13 Definition   |
+| 6    | &3C   | &80-&FF | Wave 13 Definition   |
 | 7    | &3E   | &00-&0F | Channel 0-15 Frequency Lo Registers  |
 | 7    | &3E   | &10-&1F | Channel 0-15 Frequency Mid Registers  |
 | 7    | &3E   | &20-&2F | Channel 0-15 Frequency Hi Registers  |
