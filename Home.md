@@ -155,6 +155,8 @@ The registers for a channel are organized as follows:
 | Bits 7-1 | Bits 7-1 of 24-bit Frequency |
 | Bit 0 |  Channel Disable |
 
+According to Chris Jordan: the channel disable bit sets the phase to 0, and is used to implement a) oscillator sync (by hardware modulation) and b) gate sync, for sharp attacks (by software in the ON GATE code of the M5 module.
+
 * Mid Byte: Register Address: Channel Base + &10
 
 | Bit | Description | 
