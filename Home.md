@@ -328,14 +328,14 @@ Next, set channel 0 to a very low frequency (a couple of Hz):
     ?&FD70=&2D :REM Set bit 5 to modulate adjacent channel
 ```
 Next, set channel 1 "normal" registers to (approx middle C):
-
+```
     ?&FD01=&BE
     ?&FD11=&6D
     ?&FD21=&01
     ?&FD51=&C0 :REM Waveform 12 is a sin wave
     ?&FD61=&70 :REM Normal volume
     ?&FD71=&0D :REM Clear bit 5 not modulate adjacent channel
-
+```
 Finally, set channel 1 "alternative" registers to a higher frequency:
 ```
     ?&FD81=&BE
