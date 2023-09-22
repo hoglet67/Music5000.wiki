@@ -271,26 +271,27 @@ Typically you will see &D (1101) used, which centres the channel
 ## Default Channel Register Values
 
 The below table illustrates the initial values of the channel registers when AMPLE has initialized.
+```
+Channel:  0  2  4  6  8 10 12 14  1  3  5  7  9 11 13 15
+Address: x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 xA xB xC xD xE xF
+     0x: BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE    (Freq Lo)
+     1x: 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D    (Freq Mid)
+     2x: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01    (Freq Hi)
+     3x:                                                    (Unused)
+     4x:                                                    (Unused)
+     5x: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Waveform)
+     6x: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Amplitude)
+     7x: 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D    (Control)
 
-        00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
-    00: BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE BE    (Freq Lo)
-    10: 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D 6D    (Freq Mid)
-    20: 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01    (Freq Hi)
-    30:                                                    (Unused)
-    40:                                                    (Unused)
-    50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Waveform)
-    60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Amplitude)
-    70: 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D    (Control)
-
-    80:    BE    BE    BE    BE    BE    BE    BE    BE    (Freq Lo)
-    90:    6D    6D    6D    6D    6D    6D    6D    6D    (Freq Mid)
-    A0:    01    01    01    01    01    01    01    01    (Freq Hi)
-    B0:                                                    (Unused)
-    C0:                                                    (Unused)
-    D0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Waveform)
-    E0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Amplitude)
-    F0: 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D    (Control)
-
+     8x:    BE    BE    BE    BE    BE    BE    BE    BE    (Freq Lo)
+     9x:    6D    6D    6D    6D    6D    6D    6D    6D    (Freq Mid)
+     Ax:    01    01    01    01    01    01    01    01    (Freq Hi)
+     Bx:                                                    (Unused)
+     Cx:                                                    (Unused)
+     Dx: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Waveform)
+     Ex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    (Amplitude)
+     Fx: 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D 2D 0D    (Control)
+```
 The blank entries indicate locations that appear not be be written by the AMPLE initialization code.
 
 The initial frequency value of &16DBE (93630) corresponds to a frequency of:
