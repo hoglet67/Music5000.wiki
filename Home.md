@@ -187,7 +187,7 @@ So:
 * Frequency Mid = &3C
 * Frequency Hi = &05
 
-Bit 0 of Frequency Lo must be zero, or the channel is effectively disabled (this bit is use to set the phase to the current frequency value).
+Bit 0 of Frequency Lo must be zero, or the channel is effectively disabled (this bit is used to set the phase to the current frequency value).
 
 ### Unused Register
 
