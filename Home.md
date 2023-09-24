@@ -141,7 +141,7 @@ The registers for a channel are organized as follows:
 | &10  | Frequency Med  |
 | &20  | Frequency Hi   |
 | &30  | unused - wave access timeslot  |
-| &40  | unused - process access timeslot  |
+| &40  | unused - host bus access timeslot  |
 | &50  | Waveform       |
 | &60  | Amplitude      |
 | &70  | Control        |
@@ -153,9 +153,9 @@ The registers for a channel are organized as follows:
 | Bit | Description | 
 |----------|----------------|
 | Bits 7-1 | Bits 7-1 of 24-bit Frequency |
-| Bit 0 |  Channel Disable |
+| Bit 0 |  Phase set (*) |
 
-According to Chris Jordan: the channel disable bit sets the phase to 0, and can be used to implement a) oscillator sync (by hardware modulation) and b) gate sync, for sharp attacks (by software in the ON GATE code of the M5 module).
+(*) The Phase set bit sets the phase to the current frequency value, and is used to implement a) oscillator sync (by hardware modulation) and b) gate sync, for sharp attacks (by software in the ON GATE code of the M5 module).
 
 * Mid Byte: Register Address: Channel Base + &10
 
@@ -187,7 +187,7 @@ So:
 * Frequency Mid = &3C
 * Frequency Hi = &05
 
-Bit 0 of Frequency Lo must be zero, or the channel is disabled.
+Bit 0 of Frequency Lo must be zero, or the channel is effectively disabled (this bit is use to set the phase to the current frequency value).
 
 ### Unused Register
 
@@ -241,9 +241,11 @@ Values above &80 seem to cause distortion.
 | Bit | Description | 
 |----------|----------------|
 | Bits 7-6 | Unused |
-| Bit 5 | Modulate Adjacent Channel |
-| Bit 4 | Invert Waveform |
-| Bits 3-0 | Stereo Position |
+| Bit 5 | Modulate next channel, modulo 8 (*) |
+| Bit 4 | Invert waveform |
+| Bits 3-0 | Stereo position |
+
+(*) where next is in register address order not the channel processing order.
 
 The stereo position allows 3-bit stereo position control (7 possible positions) as follows:
 
@@ -325,7 +327,7 @@ Next, set channel 0 to a very low frequency (a couple of Hz):
     ?&FD20=&00
     ?&FD50=&00 :REM Waveform 0 is a square wave
     ?&FD60=&00 :REM Min amplitude
-    ?&FD70=&2D :REM Set bit 5 to modulate adjacent channel
+    ?&FD70=&2D :REM Set bit 5 to modulate next channel
 ```
 Next, set channel 1 "normal" registers to (approx middle C):
 ```
@@ -334,7 +336,7 @@ Next, set channel 1 "normal" registers to (approx middle C):
     ?&FD21=&01
     ?&FD51=&C0 :REM Waveform 12 is a sin wave
     ?&FD61=&70 :REM Normal volume
-    ?&FD71=&0D :REM Clear bit 5 not modulate adjacent channel
+    ?&FD71=&0D :REM Clear bit 5 not modulate next channel
 ```
 Finally, set channel 1 "alternative" registers to a higher frequency:
 ```
@@ -343,7 +345,7 @@ Finally, set channel 1 "alternative" registers to a higher frequency:
     ?&FDA1=&02
     ?&FDD1=&C0 :REM Waveform 12 is a sin wave
     ?&FDE1=&70 :REM Normal volume
-    ?&FDF1=&0D :REM Clear bit 5 not modulate adjacent channel
+    ?&FDF1=&0D :REM Clear bit 5 not modulate next channel
 ```
 You should now hear a sound like a old two-tone police car siren.
 
