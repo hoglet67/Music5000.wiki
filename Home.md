@@ -171,6 +171,8 @@ The registers for a channel are organized as follows:
 
 These three 8-bit registers combine to give a 24-bit frequency register.
 
+Note that the 24-bit frequency value is signed. In principle this allows modulation to deliver a kind of wave-shaping, but this is not implemented in the current AMPLE drivers [reference](http://forum.6502.org/viewtopic.php?f=4&t=4436#p103319)
+
 The Music 5000 runs off a 6MHz clock and takes 128 clock cycles to update all channels. This means each channel is updated at 46.875KHz. Every time the channel is updated, the 24-bit frequency value is added to a phase accumulator. The top 7 bits of the phase accumulate (which look like a ramp) are then used as in index into the 128-byte Wave Definition.
 
 Here's an example.
@@ -351,6 +353,10 @@ You should now hear a sound like a old two-tone police car siren.
 
 The modulation frequency can be adjusted by writing different values to ?&FD10.
 
+## Other comments from the designer, Chris Jordan:
+
+_Also for interest, I believe the Music 500 can play software PWM audio, though I never got around to trying it. Set all channels to phase 0, freq 0, and waveform 0, then feed antilogged audio into waveform point 0._ [reference](http://forum.6502.org/viewtopic.php?f=4&t=4436#p103319).
+
 ## References
 
 The original [Music 5000 schematic](http://www.retro-kit.co.uk/user/custom/Acorn/3rdParty/Hybrid/documents/HybridTechnologyHTMusicSynthesiser-Schematic.pdf).
@@ -358,6 +364,8 @@ The original [Music 5000 schematic](http://www.retro-kit.co.uk/user/custom/Acorn
 A description of [How Music 5000 Works](http://www.colinfraser.com/m5000/m5-eti.htm) from ETI (Electronics Today International).
 
 The datasheet for the [AM6070 Companding DAC](http://www.synfo.nl/datasheets/AM6070.pdf).
+
+A [6502.org thread](http://forum.6502.org/viewtopic.php?f=4&t=4436) with contributions from Chris Jordan.
 
 ## Acknowledgements
 
