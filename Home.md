@@ -355,7 +355,10 @@ The modulation frequency can be adjusted by writing different values to ?&FD10.
 
 ## Other comments from the designer, Chris Jordan:
 
-_Also for interest, I believe the Music 500 can play software PWM audio, though I never got around to trying it. Set all channels to phase 0, freq 0, and waveform 0, then feed antilogged audio into waveform point 0._ [reference](http://forum.6502.org/viewtopic.php?f=4&t=4436#p103319).
+_Also for interest, I believe the Music 500 can play software PWM audio, though I never got around to trying it. Set all channels to phase 0, freq 0, and waveform 0, then feed antilogged audio into waveform point 0._
+
+_Another option as yet unused is modulating modulation. I.e. channel 1 A+B modulation ON, channel 2 A modulation ON, B OFF, channel 3. With sync this should again provide new wave-shaping - for harmonic timbral control._
+[reference](http://forum.6502.org/viewtopic.php?f=4&t=4436#p103319)
 
 ## References
 
