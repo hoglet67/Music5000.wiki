@@ -322,32 +322,38 @@ In this example we will configure channel 0 to cause channel 1 to modulate betwe
 
 First, load some Wave Definitions by running AMPLE and playing some music (e.g. concert) then hit break followed by control break to get back to BASIC.
 
+Next, select the Music 5000 device on the 1MHz bus:
+```
+?&FCFF=&3E
+```
+
+
 Next, set channel 0 to a very low frequency (a couple of Hz):
 ```
-    ?&FD00=&00
-    ?&FD10=&05
-    ?&FD20=&00
-    ?&FD50=&00 :REM Waveform 0 is a square wave
-    ?&FD60=&00 :REM Min amplitude
-    ?&FD70=&2D :REM Set bit 5 to modulate next channel
+?&FD00=&00
+?&FD10=&05
+?&FD20=&00
+?&FD50=&00 :REM Waveform 0 is a square wave
+?&FD60=&00 :REM Min amplitude
+?&FD70=&2D :REM Set bit 5 to modulate next channel
 ```
 Next, set channel 1 "normal" registers to (approx middle C):
 ```
-    ?&FD01=&BE
-    ?&FD11=&6D
-    ?&FD21=&01
-    ?&FD51=&C0 :REM Waveform 12 is a sin wave
-    ?&FD61=&70 :REM Normal volume
-    ?&FD71=&0D :REM Clear bit 5 not modulate next channel
+?&FD01=&BE
+?&FD11=&6D
+?&FD21=&01
+?&FD51=&C0 :REM Waveform 12 is a sin wave
+?&FD61=&70 :REM Normal volume
+?&FD71=&0D :REM Clear bit 5 not modulate next channel
 ```
 Finally, set channel 1 "alternative" registers to a higher frequency:
 ```
-    ?&FD81=&BE
-    ?&FD91=&6D
-    ?&FDA1=&02
-    ?&FDD1=&C0 :REM Waveform 12 is a sin wave
-    ?&FDE1=&70 :REM Normal volume
-    ?&FDF1=&0D :REM Clear bit 5 not modulate next channel
+?&FD81=&BE
+?&FD91=&6D
+?&FDA1=&02
+?&FDD1=&C0 :REM Waveform 12 is a sin wave
+?&FDE1=&70 :REM Normal volume
+?&FDF1=&0D :REM Clear bit 5 not modulate next channel
 ```
 You should now hear a sound like a old two-tone police car siren.
 
