@@ -180,7 +180,7 @@ Here's an example.
 Assume the Wave Definition contains a single cycle of a sine wave, and you want to generate a 1.0 KHz tone.
 
 The frequency register needs to be set to: 
-*   2^24 * 1.0 / 48.875 
+*   2^24 * 1.0 / 46.875 
 * = 343267
 * = &053CE3
 
