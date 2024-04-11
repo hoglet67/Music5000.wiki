@@ -74,7 +74,7 @@ The format of each Wave Definition is 128 consecutive 8-bit samples.
 
 The Music 5000 uses an AM6070 companding DAC. This means that the values stored in the Wave Definition need to be carefully encoded to match the transfer characteristic of the DAC.
 
-This uses the Bell System u-225 logarithmic law which can be written as:
+This uses the Bell System μ-255 logarithmic law which can be written as:
 * Y = 0.18 ln (1 + u |X|) sgn(X)
 where:
 * X = the encoder input (normalized to the range -1.0 to +1.0)
@@ -173,11 +173,11 @@ These three 8-bit registers combine to give a 24-bit frequency register.
 
 Note that the 24-bit frequency value is signed. In principle this allows modulation to deliver a kind of wave-shaping, but this is not implemented in the current AMPLE drivers [reference](http://forum.6502.org/viewtopic.php?f=4&t=4436#p103319)
 
-The Music 5000 runs off a 6MHz clock and takes 128 clock cycles to update all channels. This means each channel is updated at 46.875KHz. Every time the channel is updated, the 24-bit frequency value is added to a phase accumulator. The top 7 bits of the phase accumulate (which look like a ramp) are then used as in index into the 128-byte Wave Definition.
+The Music 5000 runs off a 6MHz clock and takes 128 clock cycles to update all channels. This means each channel is updated at 46.875kHz. Every time the channel is updated, the 24-bit frequency value is added to a phase accumulator. The top 7 bits of the phase accumulate (which look like a ramp) are then used as in index into the 128-byte Wave Definition.
 
 Here's an example.
 
-Assume the Wave Definition contains a single cycle of a sine wave, and you want to generate a 1.0 KHz tone.
+Assume the Wave Definition contains a single cycle of a sine wave, and you want to generate a 1.0 kHz tone.
 
 The frequency register needs to be set to: 
 *   2^24 * 1.0 / 46.875 
@@ -361,9 +361,9 @@ The modulation frequency can be adjusted by writing different values to ?&FD10.
 
 ## Other comments from the designer, Chris Jordan:
 
-_Also for interest, I believe the Music 500 can play software PWM audio, though I never got around to trying it. Set all channels to phase 0, freq 0, and waveform 0, then feed antilogged audio into waveform point 0._
+_Also for interest, I believe the Music 500 can play software PWM audio, though I never got around to trying it. Set all channels to phase 0, freq 0, and waveform 0, then feed anti-logged audio into waveform point 0._
 
-_Another option as yet unused is modulating modulation. I.e. channel 1 A+B modulation ON, channel 2 A modulation ON, B OFF, channel 3. With sync this should again provide new wave-shaping - for harmonic timbral control._
+_Another option as yet unused is modulating modulation, i.e. channel 1 A+B modulation ON, channel 2 A modulation ON, B OFF, channel 3. With sync this should again provide new wave-shaping - for harmonic timbral control._
 [reference](http://forum.6502.org/viewtopic.php?f=4&t=4436#p103319)
 
 ## References
